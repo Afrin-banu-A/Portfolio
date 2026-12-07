@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Afrin.dev – Enter the Digital Universe. Cinematic solar system exploration intro.">
+  <title>Afrin.dev – Exploring the Digital Universe</title>
+
+  <!-- Preload intro & homepage assets for seamless transition into home.html -->
+  <link rel="preload" as="image" href="assets/images/hero-space-bg.jpg">
+  <link rel="preload" as="image" href="assets/images/intro-astronaut-body.png">
+  <link rel="preload" as="image" href="assets/images/intro-astronaut-arm.png">
+  <link rel="preload" as="image" href="assets/images/astronaut-coding.png">
+  <link rel="prefetch" href="home.html">
+
+  <!-- Google Fonts: Exact same typography as home.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Intro Stylesheet -->
+  <link rel="stylesheet" href="css/intro.css">
+</head>
+<body class="intro-body">
+  <main>
+    <section class="intro-stage" aria-label="Cinematic Solar System Introduction">
+      <!-- 1. Deep Space Starfield & Cosmic Particles -->
+      <canvas id="cosmosCanvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+
+      <!-- 2. Purple-Blue Nebula & Large Background Planet Atmosphere (matching home.html) -->
+      <div class="galaxy-backdrop" aria-hidden="true"></div>
+      <div class="nebula-glow" aria-hidden="true"></div>
+
+      <!-- 3. Solar System Planets & Orbital Paths -->
+      <div class="solar-system-layer" aria-hidden="true">
+        <svg class="orbital-paths" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+          <ellipse class="orbit-arc orbit-arc-1" cx="720" cy="460" rx="560" ry="200" transform="rotate(-14 720 460)"/>
+          <ellipse class="orbit-arc orbit-arc-2" cx="720" cy="470" rx="790" ry="300" transform="rotate(-9 720 470)"/>
+          <ellipse class="orbit-arc orbit-arc-3" cx="740" cy="440" rx="370" ry="135" transform="rotate(-18 740 440)"/>
+        </svg>
+
+        <!-- Distant Ringed Planet (Upper Left) -->
+        <div class="planet planet-ringed">
+          <div class="planet-sphere"></div>
+          <div class="planet-ring"></div>
+        </div>
+
+        <!-- Textured Twilight Moon (Lower Left) -->
+        <div class="planet planet-moon">
+          <div class="planet-sphere"></div>
+        </div>
+
+        <!-- Distant Outer Planet (Upper Right Mid-depth) -->
+        <div class="planet planet-outer">
+          <div class="planet-sphere"></div>
+        </div>
+      </div>
+
+      <!-- 4. Left & Right Futuristic Satellites -->
+      <div class="satellites-layer" aria-hidden="true">
+        <!-- Left Satellite: Gentle rotation + Blinking signal light -->
+        <div class="satellite satellite-left">
+          <svg class="satellite-svg" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="satBodyLeft" x1="65" y1="36" x2="115" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B4578"/>
+                <stop offset="50%" stop-color="#1A2044"/>
+                <stop offset="100%" stop-color="#0B0F26"/>
+              </linearGradient>
+              <linearGradient id="satPanelLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#398BFF" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#7548D8" stop-opacity="0.85"/>
+              </linearGradient>
+            </defs>
+            <!-- Solar Wings -->
+            <rect x="10" y="45" width="48" height="28" rx="3" fill="url(#satPanelLeft)" stroke="#C3A6FF" stroke-opacity="0.55" stroke-width="1.2"/>
+            <path d="M26 45V73M42 45V73M10 59H58" stroke="#F1EDFF" stroke-opacity="0.28" stroke-width="1"/>
+            <rect x="122" y="45" width="48" height="28" rx="3" fill="url(#satPanelLeft)" stroke="#C3A6FF" stroke-opacity="0.55" stroke-width="1.2"/>
+            <path d="M138 45V73M154 45V73M122 59H170" stroke="#F1EDFF" stroke-opacity="0.28" stroke-width="1"/>
+            <!-- Connector Struts -->
+            <rect x="58" y="56" width="12" height="6" fill="#525D94"/>
+            <rect x="110" y="56" width="12" height="6" fill="#525D94"/>
+            <!-- Core Hull -->
+            <rect x="70" y="38" width="40" height="42" rx="6" fill="url(#satBodyLeft)" stroke="#9D6BFF" stroke-opacity="0.65" stroke-width="1.4"/>
+            <rect x="78" y="47" width="24" height="14" rx="2.5" fill="#0B1028" stroke="#398BFF" stroke-opacity="0.65" stroke-width="1"/>
+            <!-- Antenna & Dish -->
+            <line x1="90" y1="38" x2="90" y2="18" stroke="#C3A6FF" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M77 80C82 91 98 91 103 80" stroke="#9D6BFF" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Blinking Signal Beacon -->
+            <circle class="signal-beacon-halo" cx="90" cy="15" r="9" fill="#398BFF"/>
+            <circle class="signal-beacon" cx="90" cy="15" r="3.4" fill="#F1EDFF"/>
+          </svg>
+        </div>
+
+        <!-- Right Satellite: Independent float + Glowing solar panels -->
+        <div class="satellite satellite-right">
+          <svg class="satellite-svg" viewBox="0 0 190 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="satBodyRight" x1="72" y1="38" x2="122" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#444D85"/>
+                <stop offset="55%" stop-color="#191D42"/>
+                <stop offset="100%" stop-color="#090D22"/>
+              </linearGradient>
+              <linearGradient id="satSolarGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#60A5FA"/>
+                <stop offset="50%" stop-color="#398BFF"/>
+                <stop offset="100%" stop-color="#7548D8"/>
+              </linearGradient>
+            </defs>
+            <!-- Left & Right Glowing Solar Panels -->
+            <g class="solar-panels">
+              <rect x="8" y="42" width="54" height="44" rx="4" fill="url(#satSolarGlow)" fill-opacity="0.72" stroke="#93C5FD" stroke-width="1.3"/>
+              <path d="M26 42V86M44 42V86M8 56H62M8 71H62" stroke="#F1EDFF" stroke-opacity="0.34" stroke-width="1"/>
+              <rect x="128" y="42" width="54" height="44" rx="4" fill="url(#satSolarGlow)" fill-opacity="0.72" stroke="#93C5FD" stroke-width="1.3"/>
+              <path d="M146 42V86M164 42V86M128 56H182M128 71H182" stroke="#F1EDFF" stroke-opacity="0.34" stroke-width="1"/>
+            </g>
+            <!-- Struts -->
+            <rect x="62" y="61" width="12" height="6" fill="#5B659E"/>
+            <rect x="116" y="61" width="12" height="6" fill="#5B659E"/>
+            <!-- Satellite Chassis -->
+            <polygon points="82,36 108,36 118,52 118,80 108,94 82,94 72,80 72,52" fill="url(#satBodyRight)" stroke="#C3A6FF" stroke-opacity="0.65" stroke-width="1.4"/>
+            <circle cx="95" cy="65" r="10" fill="#0B1028" stroke="#7548D8" stroke-width="1.6"/>
+            <circle cx="95" cy="65" r="4" fill="#398BFF"/>
+            <!-- Dish & Mast -->
+            <line x1="95" y1="36" x2="95" y2="20" stroke="#C3A6FF" stroke-width="1.6"/>
+            <circle cx="95" cy="18" r="2.8" fill="#C3A6FF"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 5. Center Astronaut (Behind Button, Waving Hello) -->
+      <div class="astronaut-center-stage">
+        <div class="astronaut-arrival" id="astronautArrival">
+          <div class="astronaut-float">
+            <div class="astronaut-aura" aria-hidden="true"></div>
+            <img
+              src="assets/images/intro-astronaut-body.png"
+              alt="Floating astronaut in a white and purple spacesuit facing forward"
+              class="astronaut-layer astronaut-body-img"
+              width="1024"
+              height="1024"
+            >
+            <img
+              src="assets/images/intro-astronaut-arm.png"
+              alt=""
+              aria-hidden="true"
+              class="astronaut-layer astronaut-arm-img"
+              width="1024"
+              height="1024"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Central Focal Button (Only CTA, Layered In Front of Astronaut) -->
+      <div class="center-cta-layer">
+        <a
+          href="home.html"
+          class="explore-cta"
+          id="exploreBtn"
+          aria-label="Explore My Universe and enter Afrin.dev homepage"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 16.5C3 17.76 2.5 21.5 2.5 21.5C2.5 21.5 6.24 21 7.5 19.5C8.21 18.66 8.2 17.37 7.41 16.59C6.63 15.8 5.34 15.79 4.5 16.5Z" fill="currentColor"/>
+            <path d="M12 15L9 12C9.53 9.73 10.67 7.6 12.35 5.92C14.79 3.48 18.24 2.55 21.37 2.63C21.45 5.76 20.52 9.21 18.08 11.65C16.4 13.33 14.27 14.47 12 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 12L4 11L6.5 8.5L9.5 9M12 15L13 20L15.5 17.5L15 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/>
+          </svg>
+          <span>EXPLORE MY UNIVERSE</span>
+        </a>
+      </div>
+
+      <!-- 7. Cosmic Portal Warp Overlay -->
+      <div class="portal-transition" aria-hidden="true">
+        <div class="portal-core"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/intro.js"></script>
+</body>
+</html>

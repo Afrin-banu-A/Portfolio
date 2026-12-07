@@ -1,0 +1,820 @@
+/* =========================================================
+   AFRIN.DEV – CENTRED SKILLS ORBIT STYLESHEET
+   Layers cleanly on top of css/style.css without modifying
+   homepage styles. Matches the cosmic purple-blue identity
+   and supports Dark & Light themes plus 375px / 768px / 1280px+.
+   ========================================================= */
+
+/* 1. Skills Theme Variables */
+:root {
+  --skills-card-bg: rgba(14, 17, 46, 0.74);
+  --skills-card-border: rgba(147, 108, 255, 0.38);
+  --skills-card-hover-border: rgba(57, 139, 255, 0.85);
+  --skills-chip-bg: rgba(26, 24, 68, 0.78);
+  --skills-chip-border: rgba(195, 166, 255, 0.26);
+  --skills-chip-text: #F1EDFF;
+  --skills-category-text: #C3A6FF;
+  --skills-heading-text: #FFFFFF;
+  --skills-pill-bg: rgba(23, 20, 59, 0.68);
+  --skills-pill-color: #DFD4FF;
+  --skills-nav-drawer-bg: rgba(10, 13, 34, 0.96);
+}
+
+html[data-theme="light"] {
+  --bg-deep-space: #F4F1FF;
+  --bg-nebula: #E9E3FF;
+  --text-moonlight: #1D1845;
+  --text-white: #151136;
+  --text-muted: #4C4673;
+  --skills-card-bg: rgba(255, 255, 255, 0.86);
+  --skills-card-border: rgba(117, 72, 216, 0.32);
+  --skills-card-hover-border: rgba(57, 139, 255, 0.8);
+  --skills-chip-bg: rgba(238, 233, 255, 0.94);
+  --skills-chip-border: rgba(117, 72, 216, 0.28);
+  --skills-chip-text: #1B1542;
+  --skills-category-text: #5B32B8;
+  --skills-heading-text: #161138;
+  --skills-pill-bg: rgba(235, 228, 255, 0.92);
+  --skills-pill-color: #4D27A8;
+  --skills-nav-drawer-bg: rgba(246, 243, 255, 0.98);
+}
+
+body.skills-page {
+  background-color: var(--bg-deep-space);
+  color: var(--text-moonlight);
+  position: relative;
+}
+
+.skills-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* Light Theme Adjustments for Shared Header & Toggle */
+html[data-theme="light"] .site-header {
+  background: linear-gradient(180deg, rgba(246, 243, 255, 0.92) 0%, rgba(239, 234, 255, 0.8) 100%);
+  border-bottom-color: rgba(117, 72, 216, 0.14);
+}
+
+html[data-theme="light"] .brand-text,
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link.active {
+  color: #161138;
+}
+
+html[data-theme="light"] .nav-link {
+  color: #4D4675;
+}
+
+html[data-theme="light"] .theme-toggle {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(117, 72, 216, 0.25);
+  box-shadow: inset 0 1px 3px rgba(23, 20, 59, 0.1);
+}
+
+html[data-theme="light"] .sun-icon.active {
+  background: rgba(251, 191, 36, 0.22);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+html[data-theme="light"] .moon-icon {
+  color: #6B6496;
+}
+
+html[data-theme="light"] .mobile-menu-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(117, 72, 216, 0.28);
+}
+
+html[data-theme="light"] .mobile-menu-btn span {
+  background-color: #1D1845;
+}
+
+/* =========================================================
+   2. HERO SECTION & CENTRED STAGE
+   ========================================================= */
+.skills-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--header-height) + 1rem);
+  padding-bottom: 2rem;
+  overflow: hidden;
+}
+
+.skills-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/hero-space-bg.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.skills-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(8, 11, 28, 0.22) 0%,
+    rgba(8, 11, 28, 0.52) 58%,
+    rgba(6, 9, 24, 0.72) 100%
+  );
+}
+
+html[data-theme="light"] .skills-backdrop {
+  opacity: 0.22;
+  filter: saturate(1.15) brightness(1.1);
+}
+
+html[data-theme="light"] .skills-overlay {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(117, 72, 216, 0.12) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(244, 241, 255, 0.78) 0%, rgba(244, 241, 255, 0.95) 100%);
+}
+
+.skills-stage-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 2rem;
+}
+
+/* Load Fade-in */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   3. CENTRED ORBITAL UNIVERSE & LAPTOP ("MY SKILLS")
+   ========================================================= */
+.skills-universe {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  height: 640px;
+  margin: 0 auto;
+}
+
+.universe-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.orbit-path {
+  animation: orbitDrift 28s linear infinite;
+}
+
+.orbit-path-2 {
+  animation-direction: reverse;
+  animation-duration: 36s;
+}
+
+@keyframes orbitDrift {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+.orbit-node {
+  animation: nodePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Central Floating Laptop Visual */
+.laptop-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.laptop-halo {
+  position: absolute;
+  inset: -24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(117, 72, 216, 0.5) 0%,
+    rgba(57, 139, 255, 0.26) 48%,
+    transparent 74%
+  );
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.laptop-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(195, 166, 255, 0.48);
+  box-shadow: 0 0 20px rgba(117, 72, 216, 0.4);
+  pointer-events: none;
+}
+
+.laptop-ring-1 {
+  width: 360px;
+  height: 112px;
+  transform: rotate(-12deg);
+  border-color: rgba(157, 107, 255, 0.55);
+  animation: ringSlowTilt 7s ease-in-out infinite;
+}
+
+.laptop-ring-2 {
+  width: 310px;
+  height: 92px;
+  transform: rotate(12deg);
+  border-style: dashed;
+  border-color: rgba(57, 139, 255, 0.48);
+  animation: ringSlowTiltReverse 8.5s ease-in-out infinite;
+}
+
+@keyframes ringSlowTilt {
+  0%,
+  100% {
+    transform: rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: rotate(-9deg) scale(1.03);
+  }
+}
+
+@keyframes ringSlowTiltReverse {
+  0%,
+  100% {
+    transform: rotate(12deg) scale(1);
+  }
+  50% {
+    transform: rotate(15deg) scale(0.97);
+  }
+}
+
+.laptop-illustration {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: laptopFloat 5.6s ease-in-out infinite;
+}
+
+@keyframes laptopFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.laptop-lid {
+  width: 248px;
+  height: 158px;
+  padding: 6px;
+  border-radius: 15px 15px 5px 5px;
+  background: linear-gradient(145deg, rgba(195, 166, 255, 0.78), rgba(117, 72, 216, 0.85), rgba(57, 139, 255, 0.88));
+  box-shadow:
+    0 16px 40px rgba(6, 9, 24, 0.78),
+    0 0 34px rgba(117, 72, 216, 0.58),
+    0 0 56px rgba(57, 139, 255, 0.3);
+}
+
+.laptop-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 3px 3px;
+  background: radial-gradient(circle at 50% 45%, #241D63 0%, #0E1132 72%, #07091C 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.screen-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(157, 107, 255, 0.18) 0%, transparent 55%, rgba(57, 139, 255, 0.2) 100%);
+  animation: screenPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes screenPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.laptop-screen-title {
+  position: relative;
+  z-index: 2;
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: #F1EDFF;
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2D4FF 55%, #C3A6FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(157, 107, 255, 0.85)) drop-shadow(0 0 32px rgba(57, 139, 255, 0.55));
+}
+
+.laptop-base {
+  position: relative;
+  width: 294px;
+  height: 14px;
+  margin-top: -1px;
+  border-radius: 2px 2px 12px 12px;
+  background: linear-gradient(180deg, #A494FF 0%, #433E7D 45%, #181A3D 100%);
+  box-shadow: 0 10px 28px rgba(57, 139, 255, 0.34);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.laptop-trackpad {
+  width: 48px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: rgba(241, 237, 255, 0.58);
+}
+
+/* Laptop Sparks */
+.laptop-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: #C3A6FF;
+  box-shadow: 0 0 10px #C3A6FF, 0 0 18px #398BFF;
+  animation: nodePulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.spark-1 { width: 5px; height: 5px; top: 4%; left: 6%; }
+.spark-2 { width: 4px; height: 4px; top: 12%; right: 4%; animation-delay: 0.8s; background: #398BFF; }
+.spark-3 { width: 4px; height: 4px; bottom: 8%; left: 10%; animation-delay: 1.5s; }
+.spark-4 { width: 5px; height: 5px; bottom: 12%; right: 8%; animation-delay: 2.1s; background: #F1EDFF; }
+
+/* =========================================================
+   4. SIX GLASSMORPHISM SKILL CARDS ORBITING THE LAPTOP
+   ========================================================= */
+.skill-cards-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+}
+
+.skill-card {
+  position: absolute;
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  background: var(--skills-card-bg);
+  border: 1px solid var(--skills-card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 14px 34px rgba(4, 6, 18, 0.56),
+    0 0 22px rgba(117, 72, 216, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  z-index: 10;
+  border-color: var(--skills-card-hover-border);
+  box-shadow:
+    0 20px 44px rgba(4, 6, 18, 0.7),
+    0 0 30px rgba(57, 139, 255, 0.36),
+    0 0 20px rgba(117, 72, 216, 0.44);
+}
+
+html[data-theme="light"] .skill-card {
+  box-shadow: 0 12px 30px rgba(77, 39, 168, 0.11);
+}
+
+html[data-theme="light"] .skill-card:hover {
+  box-shadow: 0 18px 38px rgba(57, 139, 255, 0.24);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.72rem;
+}
+
+.card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(117, 72, 216, 0.22);
+  border: 1px solid rgba(195, 166, 255, 0.3);
+}
+
+.card-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.card-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--skills-category-text);
+  line-height: 1.25;
+}
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.skill-chip {
+  padding: 0.28rem 0.68rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--skills-chip-text);
+  background: var(--skills-chip-bg);
+  border: 1px solid var(--skills-chip-border);
+  line-height: 1.32;
+}
+
+/* Symmetrical 3-Left / 3-Right Orbital Positions Around Centred Laptop */
+.card-data {
+  top: 4%;
+  left: 2%;
+  width: 280px;
+  animation: cardFloatLeft 7.1s ease-in-out infinite;
+}
+
+.card-frameworks {
+  top: 40%;
+  left: 0%;
+  width: 255px;
+  animation: cardFloatLeft 6.5s ease-in-out infinite 0.7s;
+}
+
+.card-tools {
+  bottom: 4%;
+  left: 6%;
+  width: 268px;
+  animation: cardFloatLeft 7.4s ease-in-out infinite 0.3s;
+}
+
+.card-programming {
+  top: 4%;
+  right: 2%;
+  width: 260px;
+  animation: cardFloatRight 6.4s ease-in-out infinite;
+}
+
+.card-ml {
+  top: 34%;
+  right: 0%;
+  width: 292px;
+  animation: cardFloatRight 6.8s ease-in-out infinite 0.5s;
+}
+
+.card-cloud {
+  bottom: 4%;
+  right: 6%;
+  width: 255px;
+  animation: cardFloatRight 6.2s ease-in-out infinite 1s;
+}
+
+@keyframes cardFloatLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+}
+
+@keyframes cardFloatRight {
+  0%,
+  100% {
+    transform: translateY(0) rotate(1.6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+}
+
+/* =========================================================
+   5. RESPONSIVENESS (1280px+, 768px TABLET, 375px MOBILE)
+   ========================================================= */
+@media (max-width: 1120px) {
+  .skills-stage-wrapper {
+    padding-inline: 1.5rem;
+  }
+
+  .skills-universe {
+    height: 670px;
+  }
+
+  .laptop-lid {
+    width: 205px;
+    height: 132px;
+  }
+
+  .laptop-base {
+    width: 244px;
+  }
+
+  .laptop-screen-title {
+    font-size: 1.42rem;
+  }
+
+  .laptop-ring-1 {
+    width: 295px;
+    height: 92px;
+  }
+
+  .laptop-ring-2 {
+    width: 255px;
+    height: 76px;
+  }
+
+  .card-data { width: 240px; left: 0; }
+  .card-frameworks { width: 222px; left: 0; }
+  .card-tools { width: 235px; left: 2%; }
+  .card-programming { width: 230px; right: 0; }
+  .card-ml { width: 252px; right: 0; }
+  .card-cloud { width: 222px; right: 2%; }
+}
+
+/* Tablet (768px–960px): Scaled centred orbital composition */
+@media (max-width: 960px) {
+  .skills-universe {
+    height: 690px;
+  }
+
+  .laptop-stage {
+    width: 210px;
+    height: 170px;
+  }
+
+  .laptop-lid {
+    width: 180px;
+    height: 116px;
+  }
+
+  .laptop-base {
+    width: 214px;
+    height: 12px;
+  }
+
+  .laptop-screen-title {
+    font-size: 1.24rem;
+    letter-spacing: 0.12em;
+  }
+
+  .laptop-ring-1 {
+    width: 250px;
+    height: 78px;
+  }
+
+  .laptop-ring-2 {
+    width: 215px;
+    height: 64px;
+  }
+
+  .skill-card {
+    padding: 0.8rem 0.9rem;
+    border-radius: 15px;
+  }
+
+  .skill-chip {
+    font-size: 0.74rem;
+    padding: 0.24rem 0.56rem;
+  }
+
+  .card-data { width: 216px; top: 3%; left: 0; }
+  .card-frameworks { width: 204px; top: 41%; left: 0; }
+  .card-tools { width: 214px; bottom: 3%; left: 1%; }
+  .card-programming { width: 208px; top: 3%; right: 0; }
+  .card-ml { width: 226px; top: 35%; right: 0; }
+  .card-cloud { width: 204px; bottom: 3%; right: 1%; }
+}
+
+@media (max-width: 860px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .mobile-menu-btn.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .mobile-menu-btn.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .mobile-menu-btn span {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    background: var(--skills-nav-drawer-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--skills-card-border);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .nav-links.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile (<= 740px, including 375px): Laptop first, 6 cards cleanly below */
+@media (max-width: 740px) {
+  .skills-hero {
+    align-items: flex-start;
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .skills-stage-wrapper {
+    padding-inline: 1.15rem;
+  }
+
+  .skills-universe {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .universe-orbits {
+    opacity: 0.35;
+  }
+
+  .laptop-stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 240px;
+    height: 175px;
+    margin: 0.25rem auto;
+  }
+
+  .laptop-lid {
+    width: 205px;
+    height: 130px;
+  }
+
+  .laptop-base {
+    width: 242px;
+    height: 13px;
+  }
+
+  .laptop-screen-title {
+    font-size: 1.42rem;
+  }
+
+  .laptop-ring-1 {
+    width: 270px;
+    height: 84px;
+  }
+
+  .laptop-ring-2 {
+    width: 230px;
+    height: 70px;
+  }
+
+  .skill-cards-layer {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-card {
+    position: static;
+    width: 100%;
+    padding: 1rem;
+    animation: none;
+    transform: none;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 540px) {
+  .skill-cards-layer {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  .skill-chip {
+    font-size: 0.82rem;
+    padding: 0.3rem 0.72rem;
+  }
+}
+
+/* =========================================================
+   6. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-path,
+  .orbit-node,
+  .laptop-ring-1,
+  .laptop-ring-2,
+  .laptop-illustration,
+  .screen-glow,
+  .laptop-spark,
+  .skill-card,
+  .reveal {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

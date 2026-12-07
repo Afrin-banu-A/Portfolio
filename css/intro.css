@@ -1,0 +1,818 @@
+/* =========================================================
+   AFRIN.DEV – CINEMATIC ASTRONAUT EXPLORATION INTRO
+   Matches the exact deep-space galaxy, purple-blue lighting,
+   and futuristic style of home.html (css/style.css).
+   ========================================================= */
+
+/* 1. Shared Design Tokens */
+:root {
+  --bg-deep-space: #080B1C;
+  --bg-nebula: #17143B;
+  --accent-purple: #7548D8;
+  --accent-purple-light: #9D6BFF;
+  --accent-blue: #398BFF;
+  --text-starlight: #C3A6FF;
+  --text-moonlight: #F1EDFF;
+  --text-white: #FFFFFF;
+}
+
+/* 2. Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-deep-space);
+  color: var(--text-moonlight);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================================
+   3. STAGE, NEBULA & SOLAR SYSTEM BACKDROP
+   ========================================================= */
+.intro-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #111333 0%, var(--bg-deep-space) 62%, #040612 100%);
+}
+
+/* Deep Space Starfield Canvas */
+.cosmos-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Galaxy & Large Background Planet Atmosphere (reusing home.html backdrop) */
+.galaxy-backdrop {
+  position: absolute;
+  inset: -4%;
+  z-index: 2;
+  background-image: url("../assets/images/hero-space-bg.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  opacity: 0;
+  filter: blur(16px) brightness(0.6);
+  transform: scale(1.22);
+  transition:
+    opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 2.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 3.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+
+body.scene-2 .galaxy-backdrop {
+  opacity: 0.58;
+  filter: blur(7px) brightness(0.84);
+  transform: scale(1.1);
+}
+
+body.scene-3 .galaxy-backdrop,
+body.scene-4 .galaxy-backdrop {
+  opacity: 0.94;
+  filter: blur(0px) brightness(0.95);
+  transform: scale(1);
+}
+
+/* Soft purple-blue ambient glow */
+.nebula-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(117, 72, 216, 0.16) 0%, rgba(57, 139, 255, 0.08) 38%, transparent 68%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(4, 6, 18, 0.58) 100%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   4. SOLAR SYSTEM PLANETS & ORBITAL PATHS
+   ========================================================= */
+.solar-system-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+body.scene-2 .solar-system-layer,
+body.scene-3 .solar-system-layer,
+body.scene-4 .solar-system-layer {
+  opacity: 1;
+}
+
+.orbital-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-arc {
+  stroke: rgba(195, 166, 255, 0.2);
+  stroke-width: 1.25;
+  stroke-dasharray: 8 10;
+  animation: orbitDash 28s linear infinite;
+}
+
+.orbit-arc-2 {
+  stroke: rgba(57, 139, 255, 0.16);
+  stroke-dasharray: 4 12;
+  animation-direction: reverse;
+}
+
+.orbit-arc-3 {
+  stroke: rgba(139, 92, 246, 0.24);
+}
+
+@keyframes orbitDash {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+.planet {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.planet-sphere {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* Planet 1: Textured Ringed Planet (Upper Left) */
+.planet-ringed {
+  width: 148px;
+  height: 148px;
+  top: 12%;
+  left: 11%;
+  opacity: 0;
+  transform: translate3d(-4vw, -3vh, 0) scale(0.75);
+  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.6s ease;
+}
+
+.planet-ringed .planet-sphere {
+  background:
+    radial-gradient(circle at 30% 35%, rgba(195, 166, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 75% 28%, rgba(157, 107, 255, 0.85) 0%, rgba(57, 139, 255, 0.45) 24%, #15143D 58%, #060816 100%);
+  box-shadow:
+    inset -18px -12px 32px rgba(4, 6, 18, 0.94),
+    0 0 42px rgba(117, 72, 216, 0.34);
+}
+
+.planet-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 225%;
+  height: 46%;
+  border-radius: 50%;
+  border: 2px solid rgba(195, 166, 255, 0.36);
+  box-shadow:
+    0 0 16px rgba(117, 72, 216, 0.35),
+    inset 0 0 12px rgba(57, 139, 255, 0.24);
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+
+body.scene-2 .planet-ringed,
+body.scene-3 .planet-ringed,
+body.scene-4 .planet-ringed {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Planet 2: Twilight Textured Moon (Lower Left) */
+.planet-moon {
+  width: 82px;
+  height: 82px;
+  bottom: 16%;
+  left: 17%;
+  opacity: 0;
+  transform: translate3d(-3vw, 3vh, 0) scale(0.7);
+  transition: transform 3.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease;
+}
+
+.planet-moon .planet-sphere {
+  background:
+    radial-gradient(circle at 42% 58%, rgba(255, 255, 255, 0.08) 0%, transparent 18%),
+    radial-gradient(circle at 60% 42%, rgba(255, 255, 255, 0.06) 0%, transparent 12%),
+    radial-gradient(circle at 78% 28%, rgba(57, 139, 255, 0.8) 0%, #242052 38%, #0B0E24 74%, #050712 100%);
+  box-shadow:
+    inset -10px -8px 20px rgba(4, 6, 18, 0.9),
+    0 0 26px rgba(57, 139, 255, 0.28);
+}
+
+body.scene-2 .planet-moon,
+body.scene-3 .planet-moon,
+body.scene-4 .planet-moon {
+  opacity: 0.88;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Planet 3: Distant Blue-Violet Planet (Upper Right) */
+.planet-outer {
+  width: 112px;
+  height: 112px;
+  top: 15%;
+  right: 16%;
+  opacity: 0;
+  transform: translate3d(4vw, -3vh, 0) scale(0.75);
+  transition: transform 3.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.8s ease;
+}
+
+.planet-outer .planet-sphere {
+  background: radial-gradient(
+    circle at 22% 38%,
+    rgba(57, 139, 255, 0.78) 0%,
+    rgba(117, 72, 216, 0.45) 28%,
+    #0E1233 64%,
+    #050714 100%
+  );
+  box-shadow:
+    inset 10px 6px 24px rgba(57, 139, 255, 0.2),
+    0 0 38px rgba(57, 139, 255, 0.28);
+}
+
+body.scene-2 .planet-outer,
+body.scene-3 .planet-outer,
+body.scene-4 .planet-outer {
+  opacity: 0.84;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* =========================================================
+   5. LEFT & RIGHT FUTURISTIC SATELLITES
+   ========================================================= */
+.satellites-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.satellite {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1.4s ease, transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Left Satellite: Gentle rotation & blinking beacon */
+.satellite-left {
+  width: 155px;
+  top: 42%;
+  left: 6%;
+  transform: translate3d(-120px, 0, 0) scale(0.85);
+}
+
+body.scene-2 .satellite-left,
+body.scene-3 .satellite-left,
+body.scene-4 .satellite-left {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.satellite-left .satellite-svg {
+  filter: drop-shadow(0 8px 20px rgba(8, 11, 28, 0.75)) drop-shadow(0 0 12px rgba(57, 139, 255, 0.25));
+  animation: satLeftFloat 7.5s ease-in-out infinite;
+}
+
+.signal-beacon {
+  animation: beaconBlink 1.6s ease-in-out infinite;
+}
+
+.signal-beacon-halo {
+  transform-origin: 90px 15px;
+  animation: beaconHalo 1.6s ease-in-out infinite;
+}
+
+@keyframes satLeftFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+@keyframes beaconBlink {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  45%,
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes beaconHalo {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.35);
+  }
+}
+
+/* Right Satellite: Independent float & glowing solar panels */
+.satellite-right {
+  width: 170px;
+  top: 52%;
+  right: 6%;
+  transform: translate3d(120px, 0, 0) scale(0.85);
+  transition-delay: 0.35s;
+}
+
+body.scene-2 .satellite-right,
+body.scene-3 .satellite-right,
+body.scene-4 .satellite-right {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.satellite-right .satellite-svg {
+  filter: drop-shadow(0 8px 20px rgba(8, 11, 28, 0.75)) drop-shadow(0 0 14px rgba(117, 72, 216, 0.28));
+  animation: satRightFloat 6.2s ease-in-out infinite;
+}
+
+.solar-panels {
+  animation: solarShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes satRightFloat {
+  0%,
+  100% {
+    transform: translateY(6px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+}
+
+@keyframes solarShimmer {
+  0%,
+  100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 4px rgba(57, 139, 255, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(57, 139, 255, 0.78));
+  }
+}
+
+/* =========================================================
+   6. CENTER ASTRONAUT (BEHIND BUTTON, SEPARATELY WAVING ARM)
+   ========================================================= */
+.astronaut-center-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.astronaut-arrival {
+  position: relative;
+  width: min(74vh, 540px);
+  aspect-ratio: 1 / 1;
+  opacity: 0;
+  transform: translate3d(-4vw, -8vh, 0) scale(0.22) rotate(-10deg);
+  filter: blur(4px) brightness(0.8);
+  will-change: transform, opacity, filter;
+}
+
+body.is-playing .astronaut-arrival {
+  animation: astronautArrive 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) 1.05s forwards;
+}
+
+@keyframes astronautArrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4vw, -8vh, 0) scale(0.22) rotate(-10deg);
+    filter: blur(4px) brightness(0.8);
+  }
+  35% {
+    opacity: 0.9;
+    transform: translate3d(2vw, -3vh, 0) scale(0.56) rotate(4deg);
+    filter: blur(1px) brightness(0.95);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-0.5vw, 0.5vh, 0) scale(0.95) rotate(-1.5deg);
+    filter: blur(0px) brightness(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+/* Zero-gravity bobbing + subtle exploration sway */
+.astronaut-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: astronautExploreFloat 5.8s ease-in-out infinite;
+}
+
+@keyframes astronautExploreFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.8deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(1.8deg);
+  }
+}
+
+.astronaut-aura {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(117, 72, 216, 0.28) 0%,
+    rgba(57, 139, 255, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.astronaut-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 16px 34px rgba(6, 9, 24, 0.7));
+}
+
+.astronaut-body-img {
+  z-index: 1;
+}
+
+/* Separate waving forearm/hand pivoted precisely at the elbow joint (316/1024, 432/1024) */
+.astronaut-arm-img {
+  z-index: 2;
+  transform-origin: 30.86% 42.19%;
+  transform: rotate(-18deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-waving .astronaut-arm-img {
+  animation: handWave 1.35s ease-in-out infinite;
+}
+
+@keyframes handWave {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* =========================================================
+   7. CENTER CTA BUTTON (IN FRONT OF ASTRONAUT)
+   ========================================================= */
+.center-cta-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+.explore-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.78rem;
+  padding: 1.12rem 2.35rem;
+  border-radius: 9999px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-white);
+  background: linear-gradient(135deg, #8B5CF6 0%, #7548D8 52%, #398BFF 100%);
+  border: 1.5px solid rgba(241, 237, 255, 0.48);
+  box-shadow:
+    0 0 28px rgba(117, 72, 216, 0.75),
+    0 0 60px rgba(57, 139, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease;
+}
+
+body.scene-4 .explore-cta {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  animation: ctaPulse 2.8s ease-in-out 0.6s infinite;
+}
+
+.explore-cta:hover,
+.explore-cta:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-2px) scale(1.035);
+  box-shadow:
+    0 0 38px rgba(139, 92, 246, 0.92),
+    0 0 80px rgba(57, 139, 255, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  outline: none;
+}
+
+.btn-icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+@keyframes ctaPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 28px rgba(117, 72, 216, 0.72),
+      0 0 58px rgba(57, 139, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(139, 92, 246, 0.92),
+      0 0 78px rgba(57, 139, 255, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+}
+
+/* =========================================================
+   8. COSMIC PORTAL TRANSITION TO HOME.HTML
+   ========================================================= */
+.portal-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.38) 0%,
+    rgba(57, 139, 255, 0.24) 32%,
+    rgba(8, 11, 28, 0.98) 72%
+  );
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portal-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.2);
+  background: radial-gradient(
+    circle,
+    rgba(241, 237, 255, 0.9) 0%,
+    rgba(139, 92, 246, 0.74) 38%,
+    rgba(57, 139, 255, 0.36) 65%,
+    transparent 85%
+  );
+  filter: blur(10px);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.72s ease;
+}
+
+body.is-transitioning .galaxy-backdrop,
+body.is-transitioning .astronaut-center-stage {
+  transform: scale(1.15);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.is-transitioning .portal-transition {
+  opacity: 1;
+}
+
+body.is-transitioning .portal-core {
+  transform: translate(-50%, -50%) scale(24);
+  opacity: 0.94;
+}
+
+/* =========================================================
+   9. RESPONSIVENESS (1280px+, 768px TABLET, 375px MOBILE)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .satellite-left {
+    width: 125px;
+    left: 3.5%;
+    top: 38%;
+  }
+
+  .satellite-right {
+    width: 138px;
+    right: 3.5%;
+    top: 54%;
+  }
+}
+
+@media (max-width: 768px) {
+  .astronaut-arrival {
+    width: min(78vw, 440px);
+  }
+
+  .planet-ringed {
+    width: 105px;
+    height: 105px;
+    top: 9%;
+    left: 5%;
+  }
+
+  .planet-outer {
+    width: 82px;
+    height: 82px;
+    top: 10%;
+    right: 6%;
+  }
+
+  .planet-moon {
+    width: 62px;
+    height: 62px;
+    bottom: 12%;
+    left: 8%;
+  }
+
+  /* Keep satellites clear of the centered button at 768px */
+  .satellite-left {
+    width: 108px;
+    top: 19%;
+    left: 4%;
+  }
+
+  .satellite-right {
+    width: 118px;
+    top: auto;
+    bottom: 16%;
+    right: 4%;
+  }
+
+  .explore-cta {
+    padding: 1rem 1.85rem;
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .astronaut-arrival {
+    width: min(88vw, 355px);
+  }
+
+  .planet-ringed {
+    width: 78px;
+    height: 78px;
+    top: 7%;
+    left: 4%;
+  }
+
+  .planet-outer {
+    width: 64px;
+    height: 64px;
+    top: 8%;
+    right: 5%;
+  }
+
+  .planet-moon {
+    width: 48px;
+    height: 48px;
+    bottom: 9%;
+    left: 6%;
+  }
+
+  /* Position satellites safely in upper-left & lower-right corners away from 375px center button */
+  .satellite-left {
+    width: 86px;
+    top: 17%;
+    left: 3%;
+  }
+
+  .satellite-right {
+    width: 94px;
+    bottom: 12%;
+    right: 3%;
+  }
+
+  .explore-cta {
+    padding: 0.92rem 1.45rem;
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    gap: 0.55rem;
+    max-width: calc(100vw - 2.4rem);
+  }
+
+  .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* =========================================================
+   10. ACCESSIBILITY – REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-backdrop,
+  .solar-system-layer,
+  .planet,
+  .orbit-arc,
+  .satellite,
+  .satellite-svg,
+  .signal-beacon,
+  .signal-beacon-halo,
+  .solar-panels,
+  .astronaut-arrival,
+  .astronaut-float,
+  .astronaut-arm-img,
+  .explore-cta {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .galaxy-backdrop {
+    opacity: 0.94;
+    filter: none;
+    transform: scale(1);
+  }
+
+  .solar-system-layer,
+  .planet-ringed,
+  .planet-moon,
+  .planet-outer,
+  .satellite-left,
+  .satellite-right {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .astronaut-arrival {
+    opacity: 1;
+    filter: none;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .astronaut-arm-img {
+    transform: rotate(2deg);
+  }
+
+  .explore-cta {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Skills – Afrin.dev | Explore Afrin's skills in Python, C, Data Analysis, Machine Learning, Deep Learning frameworks, Tools & Cloud.">
+  <title>Skills – Afrin.dev | THE AFRINVERSE</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans matching home.html and about.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Homepage Styles + Skills Page Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/skills.css">
+</head>
+<body class="skills-page">
+  <!-- Subtle Cosmic Particle Canvas -->
+  <canvas id="skillsParticles" class="skills-particles" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       SITE HEADER & NAVIGATION (REUSED FROM HOMEPAGE)
+       ========================================================= -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <!-- Brand Logo (Left) -->
+      <a href="home.html" class="brand-logo" aria-label="Afrin.dev Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="planetRingGrad" x1="4" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C3A6FF"/>
+                <stop offset="50%" stop-color="#7548D8"/>
+                <stop offset="100%" stop-color="#398BFF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="18" cy="18" r="9.5" stroke="url(#planetRingGrad)" stroke-width="2.2"/>
+            <ellipse cx="18" cy="18" rx="16" ry="5.6" transform="rotate(-32 18 18)" stroke="url(#planetRingGrad)" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">Afrin.dev</span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="skills.html" class="nav-link active" aria-current="page">Skills</a></li>
+        <li><a href="home.html#projects" class="nav-link">Projects</a></li>
+        <li><a href="home.html#experience" class="nav-link">Experience</a></li>
+        <li><a href="home.html#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="home.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle light and dark theme"
+          aria-pressed="false"
+        >
+          <span class="theme-icon sun-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+              <path d="M12 2.5V5M12 19V21.5M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2.5 12H5M19 12H21.5M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="theme-icon moon-icon active" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" fill="currentColor"/>
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT — CENTRED COSMIC SKILLS ORBIT
+       ========================================================= -->
+  <main>
+    <section class="skills-hero" aria-labelledby="skillsHeading">
+      <div class="skills-backdrop" aria-hidden="true"></div>
+      <div class="skills-overlay" aria-hidden="true"></div>
+
+      <div class="skills-stage-wrapper container">
+        <!-- Centred Orbital Composition: Laptop ("MY SKILLS") + 6 Orbiting Cards -->
+        <div class="skills-universe reveal" aria-label="Technical Skills Constellation">
+          <!-- Symmetrical Orbital Paths Centered Behind Laptop & Cards -->
+          <svg class="universe-orbits" viewBox="0 0 1120 640" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skillsOrbitGrad1" x1="90" y1="160" x2="1030" y2="480" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#398BFF" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#9D6BFF" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#398BFF" stop-opacity="0.55"/>
+              </linearGradient>
+              <linearGradient id="skillsOrbitGrad2" x1="170" y1="500" x2="950" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7548D8" stop-opacity="0.7"/>
+                <stop offset="50%" stop-color="#C3A6FF" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#398BFF" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer Orbit Passing Through Card Constellation -->
+            <ellipse class="orbit-path orbit-path-1" cx="560" cy="320" rx="465" ry="230" transform="rotate(-7 560 320)" stroke="url(#skillsOrbitGrad1)" stroke-width="1.6" stroke-dasharray="8 9"/>
+            <!-- Mid Orbit -->
+            <ellipse class="orbit-path orbit-path-2" cx="560" cy="320" rx="355" ry="170" transform="rotate(9 560 320)" stroke="url(#skillsOrbitGrad2)" stroke-width="1.4"/>
+            <!-- Inner Orbit Framing Central Laptop -->
+            <ellipse class="orbit-path orbit-path-3" cx="560" cy="320" rx="220" ry="86" transform="rotate(-5 560 320)" stroke="#C3A6FF" stroke-opacity="0.58" stroke-width="1.6"/>
+            <circle class="orbit-node" cx="1012" cy="264" r="4.5" fill="#398BFF"/>
+            <circle class="orbit-node" cx="110" cy="382" r="4.5" fill="#C3A6FF"/>
+            <circle class="orbit-node" cx="770" cy="176" r="3.8" fill="#9D6BFF"/>
+            <circle class="orbit-node" cx="352" cy="466" r="3.8" fill="#398BFF"/>
+          </svg>
+
+          <!-- Central Floating Laptop Displaying "MY SKILLS" -->
+          <div class="laptop-stage">
+            <div class="laptop-halo" aria-hidden="true"></div>
+
+            <!-- Orbital Rings Around Laptop -->
+            <div class="laptop-ring laptop-ring-1" aria-hidden="true"></div>
+            <div class="laptop-ring laptop-ring-2" aria-hidden="true"></div>
+
+            <!-- Futuristic Laptop -->
+            <div class="laptop-illustration">
+              <div class="laptop-lid">
+                <div class="laptop-screen">
+                  <div class="screen-glow" aria-hidden="true"></div>
+                  <h1 id="skillsHeading" class="laptop-screen-title">MY SKILLS</h1>
+                </div>
+              </div>
+              <div class="laptop-base" aria-hidden="true">
+                <span class="laptop-trackpad"></span>
+              </div>
+            </div>
+
+            <!-- Small Glowing Particles Around Laptop -->
+            <span class="laptop-spark spark-1" aria-hidden="true"></span>
+            <span class="laptop-spark spark-2" aria-hidden="true"></span>
+            <span class="laptop-spark spark-3" aria-hidden="true"></span>
+            <span class="laptop-spark spark-4" aria-hidden="true"></span>
+          </div>
+
+          <!-- Six Glassmorphism Skill Cards Orbiting the Laptop -->
+          <div class="skill-cards-layer">
+            <!-- CARD 1 — PROGRAMMING LANGUAGES (Upper-Right) -->
+            <article class="skill-card card-programming">
+              <div class="card-header">
+                <span class="card-icon icon-python" aria-hidden="true">
+                  <!-- Official Python Mark -->
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.9 2.5C7.9 2.5 8.15 4.24 8.15 4.24V6.05H12.05V6.6H6.6C6.6 6.6 4 6.3 4 10.35C4 14.4 6.27 14.25 6.27 14.25H7.65V12.35C7.65 12.35 7.58 10.08 9.88 10.08H13.7C13.7 10.08 15.85 10.12 15.85 8V4.55C15.85 4.55 16.18 2.5 11.9 2.5ZM9.8 3.68C10.19 3.68 10.5 3.99 10.5 4.38C10.5 4.77 10.19 5.08 9.8 5.08C9.41 5.08 9.1 4.77 9.1 4.38C9.1 3.99 9.41 3.68 9.8 3.68Z" fill="#398BFF"/>
+                    <path d="M12.1 21.5C16.1 21.5 15.85 19.76 15.85 19.76V17.95H11.95V17.4H17.4C17.4 17.4 20 17.7 20 13.65C20 9.6 17.73 9.75 17.73 9.75H16.35V11.65C16.35 11.65 16.42 13.92 14.12 13.92H10.3C10.3 13.92 8.15 13.88 8.15 16V19.45C8.15 19.45 7.82 21.5 12.1 21.5ZM14.2 20.32C13.81 20.32 13.5 20.01 13.5 19.62C13.5 19.23 13.81 18.92 14.2 18.92C14.59 18.92 14.9 19.23 14.9 19.62C14.9 20.01 14.59 20.32 14.2 20.32Z" fill="#C3A6FF"/>
+                  </svg>
+                </span>
+                <h2 class="card-category">PROGRAMMING LANGUAGES</h2>
+              </div>
+              <ul class="skill-list">
+                <li class="skill-chip">Python</li>
+                <li class="skill-chip">C</li>
+              </ul>
+            </article>
+
+            <!-- CARD 2 — DATA ANALYSIS (Upper-Left) -->
+            <article class="skill-card card-data">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3.5" y="13" width="3.5" height="7" rx="1" fill="#9D6BFF"/>
+                    <rect x="10.25" y="8" width="3.5" height="12" rx="1" fill="#C3A6FF"/>
+                    <rect x="17" y="4" width="3.5" height="16" rx="1" fill="#398BFF"/>
+                  </svg>
+                </span>
+                <h2 class="card-category">DATA ANALYSIS</h2>
+              </div>
+              <ul class="skill-list">
+                <li class="skill-chip">NumPy</li>
+                <li class="skill-chip">Pandas</li>
+                <li class="skill-chip">Exploratory Data Analysis</li>
+                <li class="skill-chip">Data Preprocessing</li>
+                <li class="skill-chip">Data Visualisation</li>
+              </ul>
+            </article>
+
+            <!-- CARD 3 — MACHINE LEARNING (Mid-Right) -->
+            <article class="skill-card card-ml">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="6" cy="7" r="2.2" stroke="#C3A6FF" stroke-width="1.6"/>
+                    <circle cx="6" cy="17" r="2.2" stroke="#C3A6FF" stroke-width="1.6"/>
+                    <circle cx="12" cy="12" r="2.4" fill="#7548D8" stroke="#F1EDFF" stroke-width="1.4"/>
+                    <circle cx="18" cy="7" r="2.2" stroke="#398BFF" stroke-width="1.6"/>
+                    <circle cx="18" cy="17" r="2.2" stroke="#398BFF" stroke-width="1.6"/>
+                    <path d="M7.8 8.3L10.2 10.4M7.8 15.7L10.2 13.6M13.8 10.4L16.2 8.3M13.8 13.6L16.2 15.7" stroke="#9D6BFF" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <h2 class="card-category">MACHINE LEARNING</h2>
+              </div>
+              <ul class="skill-list">
+                <li class="skill-chip">Scikit-learn</li>
+                <li class="skill-chip">Regression</li>
+                <li class="skill-chip">Text Classification</li>
+                <li class="skill-chip">TF-IDF</li>
+                <li class="skill-chip">Logistic Regression</li>
+                <li class="skill-chip">Model Training</li>
+                <li class="skill-chip">Model Evaluation</li>
+              </ul>
+            </article>
+
+            <!-- CARD 4 — FRAMEWORKS (Mid-Left) -->
+            <article class="skill-card card-frameworks">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2.5L5.5 13H11.5L10.5 21.5L18.5 11H12.5L13 2.5Z" fill="#9D6BFF" stroke="#F1EDFF" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <h2 class="card-category">FRAMEWORKS</h2>
+              </div>
+              <ul class="skill-list">
+                <li class="skill-chip">FastAPI</li>
+                <li class="skill-chip">PyTorch</li>
+                <li class="skill-chip">TensorFlow</li>
+              </ul>
+            </article>
+
+            <!-- CARD 5 — TOOLS & PLATFORMS (Lower-Left) -->
+            <article class="skill-card card-tools">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="7" cy="6" r="2.2" stroke="#C3A6FF" stroke-width="1.7"/>
+                    <circle cx="17" cy="8" r="2.2" stroke="#398BFF" stroke-width="1.7"/>
+                    <circle cx="7" cy="18" r="2.2" stroke="#C3A6FF" stroke-width="1.7"/>
+                    <path d="M7 8.2V15.8M17 10.2C17 13.5 12.5 14 7 14" stroke="#9D6BFF" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <h2 class="card-category">TOOLS &amp; PLATFORMS</h2>
+              </div>
+              <ul class="skill-list">
+                <li class="skill-chip">Jupyter Notebook</li>
+                <li class="skill-chip">Git</li>
+                <li class="skill-chip">GitHub</li>
+              </ul>
+            </article>
+
+            <!-- CARD 6 — DATABASE & CLOUD (Lower-Right) -->
+            <article class="skill-card card-cloud">
+              <div class="card-header">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="12" cy="6" rx="7" ry="2.6" stroke="#398BFF" stroke-width="1.7"/>
+                    <path d="M5 6V12C5 13.44 8.13 14.6 12 14.6C15.87 14.6 19 13.44 19 12V6" stroke="#C3A6FF" stroke-width="1.7"/>
+                    <path d="M5 12V18C5 19.44 8.13 20.6 12 20.6C15.87 20.6 19 19.44 19 18V12" stroke="#9D6BFF" stroke-width="1.7"/>
+                  </svg>
+                </span>
+                <h2 class="card-category">DATABASE &amp; CLOUD</h2>
+              </div>
+              <ul class="skill-list">
+                <li class="skill-chip">MySQL</li>
+                <li class="skill-chip">AWS</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Skills Page Script -->
+  <script src="js/skills.js"></script>
+</body>
+</html>
+
