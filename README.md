@@ -66,8 +66,8 @@ portfolio/
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/Afrin-banu-A/<your-repo-name>.git
-   cd <your-repo-name>
+   git clone https://github.com/Afrin-banu-A/Portfolio.git
+   cd Portfolio
    ```
 2. Start any local static server (recommended so relative paths and the PDF viewer behave cleanly):
    - **Using VS Code**: Install **Live Server** and click **Go Live** on `index.html`.
@@ -80,3 +80,4 @@ portfolio/
      python -m http.server 5500
      ```
 3. Open `http://localhost:5500/` in your browser.
+
